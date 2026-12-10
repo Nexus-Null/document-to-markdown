@@ -1,0 +1,29 @@
+{
+  "title": "PDF to Markdown",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "documentUrls": {
+      "title": "Document URLs",
+      "type": "array",
+      "description": "Direct links to PDF, DOCX, PPTX, XLSX, HTML, CSV, EPUB or ODT files. One Markdown result per document.",
+      "editor": "stringList",
+      "prefill": ["https://arxiv.org/pdf/2408.09869"]
+    },
+    "extractTables": {
+      "title": "Extract table structure",
+      "type": "boolean",
+      "description": "Rebuild tables as Markdown tables (slower on PDFs). Turn off for plain text only.",
+      "default": true
+    },
+    "maxPagesPerDocument": {
+      "title": "Max pages per document",
+      "type": "integer",
+      "description": "Only the first N pages of each PDF are converted (and charged).",
+      "default": 300,
+      "minimum": 1,
+      "maximum": 2000
+    }
+  },
+  "required": ["documentUrls"]
+}

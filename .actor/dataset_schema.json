@@ -1,0 +1,28 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": { "fields": ["url", "fileName", "status", "pages", "billedPages", "tables", "characters", "error"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "URL", "format": "link" },
+          "fileName": { "label": "File" },
+          "status": { "label": "Status" },
+          "pages": { "label": "Pages", "format": "number" },
+          "billedPages": { "label": "Billed pages", "format": "number" },
+          "tables": { "label": "Tables", "format": "number" },
+          "characters": { "label": "Characters", "format": "number" },
+          "error": { "label": "Error" }
+        }
+      }
+    },
+    "markdown": {
+      "title": "Markdown",
+      "transformation": { "fields": ["fileName", "markdown"] },
+      "display": { "component": "table", "properties": { "fileName": { "label": "File" }, "markdown": { "label": "Markdown" } } }
+    }
+  }
+}

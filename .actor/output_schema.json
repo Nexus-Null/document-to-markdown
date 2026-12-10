@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Converted documents",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Markdown per document",
+      "description": "One item per document with Markdown, page count and status.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
