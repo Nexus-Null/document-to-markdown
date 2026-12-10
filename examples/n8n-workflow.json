@@ -1,0 +1,125 @@
+{
+  "name": "PDF and Office files to Markdown (Docling on Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Convert documents to Markdown",
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "textarea",
+              "fieldLabel": "File URLs",
+              "placeholder": "https://example.com/report.pdf",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1",
+      "name": "Paste file links",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "9d0c2a51-doc2md"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/Nexus.Null~document-to-markdown/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ documentUrls: $json['File URLs'].split(/\\s+/).filter(u => u.startsWith('http')), extractTables: true }) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "a2",
+      "name": "Convert with Apify (Docling)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ok",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a3",
+      "name": "Converted?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## PDF / Office to Markdown\nPaste links to PDF, DOCX, PPTX, XLSX or HTML files. Each file comes back as one item with `markdown`, `pages`, `tables`.\n\n**Setup:** create a *Header Auth* credential on the HTTP node: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n\nConnect the **true** branch to your vector store, Google Drive, Notion or LLM. Failed or scanned files go to **false** (not charged).",
+        "height": 300,
+        "width": 420
+      },
+      "id": "a4",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -340
+      ]
+    }
+  ],
+  "connections": {
+    "Paste file links": {
+      "main": [
+        [
+          {
+            "node": "Convert with Apify (Docling)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert with Apify (Docling)": {
+      "main": [
+        [
+          {
+            "node": "Converted?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

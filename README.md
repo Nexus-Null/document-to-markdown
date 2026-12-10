@@ -25,8 +25,10 @@ Apify Actor: `Nexus.Null/document-to-markdown`
 export APIFY_TOKEN=...   # https://console.apify.com/settings/integrations
 sh examples/api.sh
 ```
-Python: see [examples/api.py](examples/api.py). In n8n use the Apify node with the Actor name above and
-`{"documentUrls": ["https://..."]}` as input.
+Python: see [examples/api.py](examples/api.py).
+
+**n8n:** import [examples/n8n-workflow.json](examples/n8n-workflow.json) (form -> convert -> ok/failed split, core nodes only,
+no community node needed). Add a Header Auth credential `Authorization: Bearer <APIFY_TOKEN>`.
 
 Output per document:
 ```json
