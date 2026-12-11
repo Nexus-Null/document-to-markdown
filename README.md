@@ -38,6 +38,19 @@ Output per document:
 ```
 `status`: `ok`, `failed`, `empty`, or `noTextLayer` (scanned PDF without text, never charged).
 
+## How Docling compares (independent benchmark)
+Numbers from the public [opendataloader-bench](https://github.com/opendataloader-project/opendataloader-bench) (read on 11 Dec 2026; scores 0–1, higher is better). Not my
+benchmark and not run by me, so check it against your own documents.
+
+| Engine | Overall | Tables | Headings | Speed (s/page) | License |
+|---|---|---|---|---|---|
+| **Docling** (used here) | 0.882 | **0.887** | **0.824** | 0.762 | MIT |
+| pymupdf4llm | 0.732 | 0.401 | 0.412 | 0.091 | AGPL-3.0 |
+| MarkItDown | 0.589 | 0.273 | 0.000 | 0.114 | MIT |
+
+**When to use something else:** if your PDFs are simple text without tables and speed matters most, a lighter
+library is faster and good enough. Docling pays off when tables and heading structure need to survive.
+
 ## Speed and limits
 - Measured on a 4-core CPU: about 1.5–2 s per PDF page with table recognition, ~1.2 s without.
 - No OCR yet: scanned PDFs are detected and reported, not converted.
