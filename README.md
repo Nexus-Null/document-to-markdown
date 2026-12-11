@@ -20,7 +20,8 @@ python examples/local.py report.pdf slides.pptx   # writes report.md, slides.md
 ```
 
 ## Hosted (API, n8n, AI agents)
-Apify Actor: `Nexus.Null/document-to-markdown`
+Apify Actor: [apify.com/nexus.null/document-to-markdown](https://apify.com/nexus.null/document-to-markdown)
+(ready-made examples on that page: PDF paper for RAG, PDF tables, Word, PowerPoint, Excel, batch of PDFs).
 ```sh
 export APIFY_TOKEN=...   # https://console.apify.com/settings/integrations
 sh examples/api.sh
